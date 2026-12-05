@@ -16,21 +16,12 @@ def emotion_detector(text_to_analyse):  # Define a function named sentiment_anal
         sadness = formatted_response['emotionPredictions'][0]['emotion']['sadness']
         emotions = formatted_response['emotionPredictions'][0]['emotion']
         dominant_emotion = max(emotions, key=emotions.get)
-    if response.status_code == 400: 
+    elif response.status_code == 400: 
         anger = None
         disgust = None
         fear = None
         joy = None
         sadness = None
-        emotions = None
-        dominant_emotion = None
-    else:
-        anger = None
-        disgust = None
-        fear = None
-        joy = None
-        sadness = None
-        emotions = None
         dominant_emotion = None
     
     return {'anger': anger, 'disgust': disgust, 'fear': fear, 'joy': joy, 'sadness': sadness, 'dominant_emotion': dominant_emotion}
